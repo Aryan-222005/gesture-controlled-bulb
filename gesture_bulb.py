@@ -26,26 +26,26 @@ threading.Thread(target=start_loop, args=(loop,), daemon=True).start()
 # =====================================================
 # WIZ BULB SETUP
 # =====================================================
-BULB_IP = "192.168.1.22"   # ✅ FIXED IP
+BULB_IP = "192.168.1.22"   
 
 # =====================================================
 # BULB CONTROL FUNCTIONS (FIXED)
 # =====================================================
 async def bulb_on():
     try:
-        bulb = wizlight(BULB_IP)   # ✅ MUST be inside async
+        bulb = wizlight(BULB_IP)   
         await bulb.turn_on(PilotBuilder(brightness=255))
-        print("✅ Bulb ON")
+        print(" Bulb ON")
     except Exception as e:
-        print("❌ ON error:", e)
+        print(" ON error:", e)
 
 async def bulb_off():
     try:
         bulb = wizlight(BULB_IP)
         await bulb.turn_off()
-        print("✅ Bulb OFF")
+        print(" Bulb OFF")
     except Exception as e:
-        print("❌ OFF error:", e)
+        print(" OFF error:", e)
 
 # =====================================================
 # HAND DETECTION SETUP
@@ -118,25 +118,25 @@ while True:
 
     if stable_gesture == "OPEN PALM" and last_action != "ON":
         if current_time - last_bulb_command_time > BULB_COOLDOWN:
-            print("👉 Trigger ON")
+            print(" Trigger ON")
             future = asyncio.run_coroutine_threadsafe(bulb_on(), loop)
             try:
                 future.result(timeout=3)
                 last_action = "ON"
                 last_bulb_command_time = current_time
             except Exception as e:
-                print("❌ Execution error:", e)
+                print(" Execution error:", e)
 
     elif stable_gesture == "FIST" and last_action != "OFF":
         if current_time - last_bulb_command_time > BULB_COOLDOWN:
-            print("👉 Trigger OFF")
+            print(" Trigger OFF")
             future = asyncio.run_coroutine_threadsafe(bulb_off(), loop)
             try:
                 future.result(timeout=3)
                 last_action = "OFF"
                 last_bulb_command_time = current_time
             except Exception as e:
-                print("❌ Execution error:", e)
+                print(" Execution error:", e)
 
     # ---------------- DISPLAY ----------------
     cv2.putText(frame, f"Detected: {current_gesture}", (30, 40),
